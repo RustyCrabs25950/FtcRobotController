@@ -36,3 +36,10 @@ allprojects {
 repositories {
     mavenCentral()
 }
+
+// Suppress deprecation notes ONLY for the FTC Robot Controller SDK module
+project(':FtcRobotController') {
+    tasks.withType(JavaCompile).configureEach {
+        options.compilerArgs += ["-Xlint:-deprecation"]
+    }
+}

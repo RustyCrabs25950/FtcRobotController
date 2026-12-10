@@ -30,6 +30,7 @@ SOFTWARE.
 
             <AnalogInput name="main_current" port="0" />
             <AnalogInput name="turntable_position" port="2" />
+            <DigitalDevice name="mag_switch" port="6" />
             <!--DigitalDevice name="digi1" port="0" /-->
             <!--Led name="led2" port="1" /-->
             <!--RevTouchSensor name="revtouchsensor3" port="2" /-->
