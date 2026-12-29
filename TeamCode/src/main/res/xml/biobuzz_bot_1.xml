@@ -1,4 +1,73 @@
-<?xml version="1.0" encoding="utf-8"?>
-<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
-  
-</PreferenceScreen>
+<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
+<!--
+Copyright (c) 2025 FTC 25950 Rusty Crabs
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<Robot type="FirstInspires-FTC">
+    <LynxUsbDevice name="Control Hub Portal" serialNumber="(embedded)" parentModuleAddress="173">
+        <LynxModule name="Control Hub" port="173">
+            <!-- Rev Control/expansion hub Motor encoder ports 0/3 is more reliable than 1/2 -->
+            <goBILDA5202SeriesMotor name="flywheel_nectar" port="0" />
+            <goBILDA5202SeriesMotor name="flywheel_pollen" port="3" />
+            <goBILDA5202SeriesMotor name="turntable" port="1" />
+            <goBILDA5202SeriesMotor name="intake" port="2" />
+
+            <!-- AnalogInput name="main_current" port="0" /-->
+            <!-- AnalogInput name="turntable_position" port="2" /-->
+            <DigitalDevice name="mag_switch" port="6" />
+            <!--Led name="led2" port="1" /-->
+            <!--RevTouchSensor name="revtouchsensor3" port="2" /-->
+            <!--ControlHubImuBHI260AP name="revinternalimubhi269ap" port="2" bus="0" /-->
+            <!--LynxEmbeddedIMU name="imu" port="0" bus="0" /-->
+            <!-- I2C devices: -->
+            <!--LynxI2cDevice name="swyft_distance_sensor" bus="0" type="Swyft" /-->
+            <!-- LynxI2cDevice name="rev_color_sensor" port="0" bus="1" /-->
+            <!--HuskyLens name="i2c0huskylens" port="1" bus="1" /-->
+            <goBILDAPinpoint name="pinpoint" port="0" bus="1" />
+            <RevColorSensorV3 name="revcolorsensorv3" port="0" bus="2" />
+        </LynxModule>
+        <LynxModule name="Expansion Hub 2" port="2">
+            <!-- Rev Control/expansion hub Motor encoder ports 0/3 is more reliable than 1/2 -->
+            <!-- Driven train motors don't use encoder, localization is done by Pinpoint -->
+            <goBILDA5202SeriesMotor name="front_left_drive" port="0" />
+            <goBILDA5202SeriesMotor name="front_right_drive" port="1" />
+            <goBILDA5202SeriesMotor name="back_left_drive" port="2" />
+            <goBILDA5202SeriesMotor name="back_right_drive" port="3" />
+
+            <!--Servo name="bot_led" port="0" /-->
+            <!--AnalogInput name="cc" port="1" /-->
+            <!--DigitalDevice name="jj" port="0" /-->
+            <!-- I2C devices -->
+            <!-- HuskyLens name="husky" port="1" bus="1" /-->
+        </LynxModule>
+        <ServoHub name="Servo Hub 3" port="3">
+            <Servo name="gate_pollen" port="0" />    <!-- Axon MAX MK2 -->
+            <Servo name="hood_pollen" port="1" />              <!-- Gobilda dual-mode speed -->
+            <Servo name="gate_nectar" port="3" />     <!-- Super Servo Plus -->
+            <Servo name="hood_nectar" port="4" />              <!-- Gobilda dual-mode speed -->
+            <Servo name="flower_outtake" port="2" />            <!-- Gobilda dual-mode 5-Turn speed -->
+            <Servo name="flower_intake" port="5" />            <!-- Gobilda dual-mode 5-Turn speed -->
+        </ServoHub>
+    </LynxUsbDevice>
+    <!-- Limelight 3A is configured as an Ethernet device via USB 3.0 -->
+    <!-- EthernetDevice name="limelight" serialNumber="EthernetOverUsb:eth0:172.29.0.21" port="-1" ipAddress="172.29.0.21" /-->
+    <!-- This defines the orientation (UP/DOWN/FORWARD/BACKWORD/LEFT/RIGHT)of your Control Hub IMU on the robot. -->
+    <!-- RevHubOrientationOnRobot logoFacingDirection="UP" usbFacingDirection="BACKWORD" /-->
+</Robot>
