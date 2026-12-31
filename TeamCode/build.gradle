@@ -52,9 +52,9 @@ repositories {
 dependencies {
     implementation project(':FtcRobotController')
 
-    // BlazeFTC Core + Pedro 3 Integration (Latest: 0.1.68s)
-    implementation 'dev.anygeneric:blazeftc:0.1.68s'
-    implementation 'dev.anygeneric:blazeftc_pedro3:0.1.68s'
+    // BlazeFTC Core + Pedro 3 Integration (pinned to NextFTC 0.4.0-compatible 0.1.67 instead of the 0.1.68s which made BlazeFTC.load() private)
+    implementation 'dev.anygeneric:blazeftc:0.1.67'
+    implementation 'dev.anygeneric:blazeftc_pedro3:0.1.67'
 
     // PedroPathing 3.0.2 + Ivy 1.1.1
     implementation 'com.pedropathing:revhub:3.0.2'  // PedroPathing core lib
@@ -63,13 +63,6 @@ dependencies {
 
     // NextFTC
     implementation 'dev.nextftc.v2:pedro:0.4.0'             // pedro pulls in robot:0.4.0, sloth 0.3.2 and Pedro Core com.pedropathing:revhub:3.0.1
-
-    // Included to provide LinearInterpolation
-    implementation('com.github.haifengl:smile-interpolation:2.6.0') {
-        exclude group: 'org.slf4j'
-    }   // For interpolation algorithms
-    // Included to support Point and PolygonZone for shooting zone check
-    implementation 'com.skeletonarmyftc.marrow:core:1.2.4'
 
     // Panels
     implementation 'com.bylazar:fullpanels:1.0.20'

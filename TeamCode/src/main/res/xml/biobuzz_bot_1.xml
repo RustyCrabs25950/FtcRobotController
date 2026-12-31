@@ -58,10 +58,10 @@ SOFTWARE.
             <!-- HuskyLens name="husky" port="1" bus="1" /-->
         </LynxModule>
         <ServoHub name="Servo Hub 3" port="3">
-            <Servo name="gate_pollen" port="0" />    <!-- Axon MAX MK2 -->
-            <Servo name="hood_pollen" port="1" />              <!-- Gobilda dual-mode speed -->
+            <Servo name="hood_pollen" port="0" />    <!-- Axon MAX MK2 -->
+            <Servo name="hood_nectar" port="1" />              <!-- Gobilda dual-mode speed -->
             <Servo name="gate_nectar" port="3" />     <!-- Super Servo Plus -->
-            <Servo name="hood_nectar" port="4" />              <!-- Gobilda dual-mode speed -->
+            <Servo name="gate_pollen" port="4" />              <!-- Gobilda dual-mode speed -->
             <Servo name="flower_outtake" port="2" />            <!-- Gobilda dual-mode 5-Turn speed -->
             <Servo name="flower_intake" port="5" />            <!-- Gobilda dual-mode 5-Turn speed -->
         </ServoHub>
