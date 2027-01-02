@@ -67,7 +67,7 @@ dependencies {
     implementation 'dev.nextftc.v2:pedro:0.4.0'             // pedro pulls in robot:0.4.0, sloth 0.3.2 and Pedro Core com.pedropathing:revhub:3.0.1
 
     // Panels
-    implementation 'com.bylazar:fullpanels:1.0.20'
+    implementation 'com.bylazar:fullpanels:1.0.21'
 
     // Sloth, required by panels & NextFTC
     implementation("dev.frozenmilk.sinister:Sloth:0.3.2")
